@@ -1,0 +1,58 @@
+Understand the problem 
+Feature we have to implement
+Break it into multiple small tasks
+Implement the most easy part first
+
+Problem Statement - only seller creates product and see them at some page
+
+step 1 - create Product by seller
+     step 1.1 - Model > imageKit > API > make API protected
+          step 1.1.a - Model
+          step 1.1.b - imageKit
+              step 1.1.b -
+                        1 - imageKit -
+                           credentials (Copy private key) > code setup
+                           (storage.service.js) - 
+                           import ImageKit from "@imagekit/nodejs";
+                           import {config} from "../config/config.js";
+                           const client  =  new ImageKit ({
+                              privateKey: config.MAGEKIT_PRIVATE_KEY,
+                            });
+
+                           export async function uploadFile(buffer, fileName, folder = "snitch"){
+                             const result = await client.files.upload({
+                                  file: await ImageKit.toFile(buffer),
+                                  fileName,
+                                  folder
+                            })
+                            return result
+                        }
+              step 1.1.b -
+                        2 - multer
+          step 1.1.2 - API- Routes > controllers
+                        step 1.1.2.1 Routes - 
+                                         Validations
+
+
+          step 1.1.3 - make API protected (middleware)
+                            middleware -
+                            import jwt from "jsonwebtoken";
+
+                            // create token
+                             const token = jwt.sign({ userId: 1 }, "secretKey");
+
+                            // verify token
+                            const decoded = jwt.verify(token, "secretKey");
+
+step2 - seller can see the products
+
+        step 2.1 - API >   Make API protected
+              step 2.1.1 - API - route > controller
+
+               step 2.1.2 - Make API protected
+
+
+
+
+
+
