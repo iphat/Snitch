@@ -9,6 +9,8 @@ const authSlice = createSlice({
     },
     reducers: {
         setUser: (state, action) => {
+            // replace the old loading value with the new one
+            // state.user - current data,  new value = action.payload
             state.user = action.payload;
         },
         setLoading: (state, action) => {
