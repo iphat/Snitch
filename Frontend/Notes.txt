@@ -1,0 +1,8 @@
+
+# flow of data in react using redux
+
+step1 -  >  state > .slice.js
+step2 - app > app.store.js
+step3 - service > .api.js
+step4 - hook > useAuth.js
+step5 - pages > pages.jsx
